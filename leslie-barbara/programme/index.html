@@ -46,7 +46,8 @@ body{color:var(--ink);font-family:Jost,system-ui,sans-serif;font-weight:400;line
 .count div{width:72px;padding:10px 0 8px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .count b{display:block;font-family:Corm,serif;font-variant-numeric:lining-nums tabular-nums;font-weight:600;font-size:34px;line-height:1;color:var(--wine)}
 .count span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.today{display:none;margin-top:22px;font-family:Corm,serif;font-weight:600;font-size:32px;color:var(--wine)}
+.today{display:none;margin-top:22px;font-family:Corm,serif;font-weight:600;font-size:34px;color:var(--wine);line-height:1.2}
+.today small{display:block;font-family:Jost,sans-serif;font-weight:500;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:10px}
 .scroll{margin-top:26px;font-size:11px;color:var(--gold);animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 
@@ -203,8 +204,18 @@ document.getElementById("photos").innerHTML = PHOTOS.map(p => `<li class="reveal
 /* countdown */
 const pad = n => String(n).padStart(2, "0");
 function tick() {
-  let s = Math.floor((WEDDING - Date.now()) / 1000);
-  if (s <= 0) { document.getElementById("count").style.display = "none"; document.getElementById("today").style.display = "block"; return; }
+  const now = Date.now();
+  const dayStart = Date.UTC(2026, 11, 19, 0, 0, 0);   // Sat 19 Dec, midnight (Ghana time)
+  const dayEnd = Date.UTC(2026, 11, 20, 0, 0, 0);     // Sun 20 Dec, midnight
+  const box = document.getElementById("count"), msg = document.getElementById("today");
+  if (now >= dayStart) {
+    box.style.display = "none"; msg.style.display = "block";
+    if (now >= dayEnd) msg.innerHTML = 'Just married 🤍<small>Thank you for celebrating with us</small>';
+    else if (now >= WEDDING) msg.innerHTML = 'Today&#8217;s the day 💍<small>Just married!</small>';
+    else msg.innerHTML = 'Today&#8217;s the day 💍<small>We say I do at 12 Noon</small>';
+    return;
+  }
+  const s = Math.floor((WEDDING - now) / 1000);
   cd.textContent = pad(Math.floor(s / 86400)); ch.textContent = pad(Math.floor(s % 86400 / 3600));
   cm.textContent = pad(Math.floor(s % 3600 / 60)); cs.textContent = pad(s % 60);
 }
