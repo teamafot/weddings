@@ -58,6 +58,10 @@ section{padding:44px 26px 6px;position:relative}
 .sec-head .caps{font-size:12px;color:var(--gold);margin-top:8px;display:block}
 
 .party{display:grid;gap:12px}
+.mins{list-style:none;counter-reset:mn;margin-top:8px}
+.mins li{counter-increment:mn;display:flex;gap:12px;align-items:baseline;font-size:17px;font-weight:500;line-height:1.35;padding:6px 0;border-bottom:1px solid rgba(168,132,63,.15)}
+.mins li:last-child{border-bottom:0}
+.mins li:before{content:counter(mn);font-size:12px;color:var(--gold);min-width:20px;text-align:right;font-weight:500}
 .role{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
 .role .caps{font-size:11px;color:var(--gold)}
 .role p{font-family:Jost,sans-serif;font-size:19px;font-weight:500;line-height:1.35;color:var(--ink);margin-top:4px}
@@ -119,12 +123,12 @@ section{padding:44px 26px 6px;position:relative}
   <header class="hero">
     <p class="hero__tag caps">#LeeWedsBarbs</p>
     <div class="hero__photo" role="img" aria-label="Leslie and Barbara"></div>
-    <p class="hero__kicker">The Holy Matrimony of</p>
+    <p class="hero__kicker">The Solemnization of Holy Matrimony of</p>
     <h1 class="hero__names script">Leslie &amp; Barbara</h1>
     <p class="hero__title caps">Order of Service</p>
     <div class="rule"><i></i><b></b><i></i></div>
     <p class="when caps">Saturday<strong>19 December 2026</strong>12 Noon</p>
-    <p class="venue">East Legon Worship Centre</p>
+    <p class="venue">The Church of Pentecost<br>East Legon Worship Centre</p>
     <div class="count" id="count">
       <div><b id="cd">00</b><span>Days</span></div>
       <div><b id="ch">00</b><span>Hours</span></div>
@@ -136,7 +140,7 @@ section{padding:44px 26px 6px;position:relative}
   </header>
 
   <section>
-    <div class="sec-head reveal"><p class="script">With Us Today</p><span class="caps">The wedding party</span></div>
+    <div class="sec-head reveal"><p class="script">Functionaries</p><span class="caps">Serving with us today</span></div>
     <div class="party" id="party"></div>
   </section>
 
@@ -161,7 +165,17 @@ section{padding:44px 26px 6px;position:relative}
 
 <script>
 /* ---------- Edit the programme here ---------- */
+const MINISTERS = [
+  "Pastor Isaac Ayiku Quarshie", "Rev. Anthony Cudjoe", "Pastor Paul Adzibli", "Bernard Yao Ababio",
+  "Apostle J. A. Mensah", "Rev. William Oweridu", "Rev. Kwabena Aseidu Quarshie", "Rev. Joseph Biney",
+  "Rev. Eric Xexe Meku", "Rev. Elizabeth Bruce", "Rev. Priscilla Nketia", "Rev. Daniel Antwi",
+  "Rev. Sarah Mensah", "Rev. Reuben Ewu", "Rev. Philip Obo", "Rev. Samuel Sarpong",
+  "Rev. Mark Otoo", "Rev. Seth Mensah", "Rev. MaryGhansah", "Rev. Prince Nyarko",
+  "Rev. Samuel Nyarko", "Rev. Shadrach Mardah", "Rev. Abzil Abass"
+];
 const PARTY = [
+  ["Counsellors", ["Elder Kwabena Boamah", "Mrs Rosemond Boamah"]],
+  ["Best Man", ["Otchere Boampong Acheampong"]],
   ["Maid of Honour", ["Jasmine NtoriNkansah"]],
   ["Gift Custodians", ["Juliana Pokuwaa", "Mrs. Uget Asante"]],
   ["Choir", ["Divine Praise Choir"]],
@@ -180,21 +194,23 @@ const SERVICE = [
   ["Offertory", "Divine Praise Choir"],
   ["Introduction of Couple", "Pastor Isaac Ayiku Quarshie"],
   ["Sermon", "Rev. Anthony Cudjoe"],
-  ["Couple’s Response", ""],
+  ["Couple\u2019s Response", ""],
   ["Announcements", ""],
   ["Closing Prayer", "Pastor Adzibli"],
   ["Benediction", "Apostle J. A. Mensah"]
 ];
 const PHOTOS = [
-  "Officiating Ministers and Spouses",
-  "Counsellors",
-  "East Legon Worship Centre Presbyters"
+  "Officiating Ministers and Spouses", "Counsellors", "East Legon Worship Centre Presbyters",
+  "ICGC Pastors and Elders", "Parents of the Groom", "Parents and Guardians of the Bride",
+  "Both Families", "Family of the Bride", "Family of the Groom", "Best Man and Maid of Honour",
+  "Groomsmen", "Bridesmaids", "Bridal Party", "Ghana Civil Aviation Authority Staff",
+  "Passion Air Staff", "Colleagues of the Groom", "Friends of the Groom", "Friends of the Bride"
 ];
 const WEDDING = new Date("2026-12-19T12:00:00Z"); // 12 noon, Ghana time
 /* ---------------------------------------------- */
 
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-document.getElementById("party").innerHTML = PARTY
+document.getElementById("party").innerHTML = `<div class="role reveal"><span class="caps">Officiating Ministers</span><ol class="mins">${MINISTERS.map(m=>`<li>${esc(m)}</li>`).join("")}</ol></div>` + PARTY
   .filter(([, names]) => names.some(n => n.trim()))
   .map(([role, names]) => `<div class="role reveal"><span class="caps">${esc(role)}</span>${names.filter(n=>n.trim()).map(n => `<p>${esc(n)}</p>`).join("")}</div>`).join("");
 document.getElementById("service").innerHTML = SERVICE.map(([t, who, song], i) =>
